@@ -95,3 +95,11 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// add a sys_trace() function
+uint64
+sys_trace(void)
+{
+  printf("sys_trace: hi");
+  return 0;
+} 
