@@ -131,6 +131,13 @@ static uint64 (*syscalls[])(void) = {
 [SYS_trace]   sys_trace,
 };
 
+static char *syscall_names[] = {
+  "",        // 0 号没有对应系统调用，占位：syscall number 从 1 (SYS_fork) 开始
+  "fork", "exit", "wait", "pipe", "read", "kill", "exec", "fstat",
+  "chdir", "dup", "getpid", "sbrk", "sleep", "uptime", "open",
+  "write", "mknod", "unlink", "link", "mkdir", "close", "trace"
+};
+
 void
 syscall(void)
 {
@@ -139,6 +146,7 @@ syscall(void)
 
   num = p->trapframe->a7;
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
+    printf("%s被调用了!\n",syscall_names[num]);
     p->trapframe->a0 = syscalls[num]();
   } else {
     printf("%d %s: unknown sys call %d\n",

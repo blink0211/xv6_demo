@@ -100,6 +100,6 @@ sys_uptime(void)
 uint64
 sys_trace(void)
 {
-  printf("sys_trace: hi");
+  printf("sys_trace(): hi\n");
   return 0;
 } 
