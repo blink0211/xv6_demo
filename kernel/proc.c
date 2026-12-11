@@ -289,6 +289,9 @@ fork(void)
     return -1;
   }
   np->sz = p->sz;
+  
+  // add trace_mask in fork()
+  np->trace_mask = p->trace_mask;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);
