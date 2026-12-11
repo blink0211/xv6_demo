@@ -105,6 +105,8 @@ extern uint64 sys_wait(void);
 extern uint64 sys_write(void);
 extern uint64 sys_uptime(void);
 extern uint64 sys_trace(void);
+extern uint64 sys_sysinfo(void);
+
 
 static uint64 (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
@@ -129,13 +131,14 @@ static uint64 (*syscalls[])(void) = {
 [SYS_mkdir]   sys_mkdir,
 [SYS_close]   sys_close,
 [SYS_trace]   sys_trace,
+[SYS_sysinfo] sys_sysinfo,
 };
 
 static char *syscall_names[] = {
   "",        // 0 号没有对应系统调用，占位：syscall number 从 1 (SYS_fork) 开始
   "fork", "exit", "wait", "pipe", "read", "kill", "exec", "fstat",
   "chdir", "dup", "getpid", "sbrk", "sleep", "uptime", "open",
-  "write", "mknod", "unlink", "link", "mkdir", "close", "trace"
+  "write", "mknod", "unlink", "link", "mkdir", "close", "trace", "sysinfo"
 };
 
 void
